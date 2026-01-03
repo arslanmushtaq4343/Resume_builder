@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Preview</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .preview-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .resume-preview {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .resume-header {
+            border-bottom: 3px solid #7c3aed;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .resume-header h1 {
+            color: #7c3aed;
+            margin: 0 0 10px 0;
+        }
+        .resume-section {
+            margin-bottom: 25px;
+        }
+        .resume-section h2 {
+            color: #4f46e5;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        .action-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="preview-container">
+            <div th:if="${success}" class="success-message" th:text="${success}"></div>
+            
+            <div class="resume-preview" th:object="${resumeData}">
+                <div class="resume-header">
+                    <h1 th:text="*{fullName}">Name</h1>
+                    <div class="contact-info">
+                        <span th:if="*{email}" th:text="*{email}"></span>
+                        <span th:if="*{phone}"> | <span th:text="*{phone}"></span></span>
+                        <span th:if="*{address}"> | <span th:text="*{address}"></span></span>
+                    </div>
+                </div>
+                
+                <div th:if="*{summary}" class="resume-section">
+                    <h2>Summary</h2>
+                    <p th:text="*{summary}"></p>
+                </div>
+                
+                <div th:if="*{experiences != null and !experiences.isEmpty()}" class="resume-section">
+                    <h2>Experience</h2>
+                    <div th:each="exp, iterStat : *{experiences}">
+                        <h3 th:text="${exp.jobTitle} + ' at ' + ${exp.company}">Job Title</h3>
+                        <p th:if="${exp.location or exp.startDate}">
+                            <span th:if="${exp.location}" th:text="${exp.location}"></span>
+                            <span th:if="${exp.startDate}"> | <span th:text="${exp.startDate} + ' - ' + ${exp.endDate ?: 'Present'}"></span></span>
+                        </p>
+                        <p th:if="${exp.description}" th:text="${exp.description}"></p>
+                        <hr th:if="${!iterStat.last}">
+                    </div>
+                </div>
+                
+                <div th:if="*{educations != null and !educations.isEmpty()}" class="resume-section">
+                    <h2>Education</h2>
+                    <div th:each="edu, iterStat : *{educations}">
+                        <h3 th:text="${edu.degree} + ', ' + ${edu.institution}">Degree</h3>
+                        <p th:if="${edu.location or edu.graduationDate}">
+                            <span th:if="${edu.location}" th:text="${edu.location}"></span>
+                            <span th:if="${edu.graduationDate}"> | <span th:text="${edu.graduationDate}"></span></span>
+                            <span th:if="${edu.gpa}"> | GPA: <span th:text="${edu.gpa}"></span></span>
+                        </p>
+                        <hr th:if="${!iterStat.last}">
+                    </div>
+                </div>
+                
+                <div th:if="*{skills != null and !skills.isEmpty()}" class="resume-section">
+                    <h2>Skills</h2>
+                    <div class="skills-list">
+                        <span th:each="skill : *{skills}" class="skill-tag" th:text="${skill}">Skill</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button onclick="window.print()" class="btn-primary">Print / Save as PDF</button>
+                <a th:href="@{/}" class="btn-secondary">Edit Resume</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

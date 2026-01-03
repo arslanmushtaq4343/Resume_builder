@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeIntelligence PRO SUITE</title>
+    <link rel="stylesheet" href="/css/enterprise.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <div class="logo-container">
+                <div class="logo-icon">📄</div>
+                <div class="logo-text">
+                    <span class="logo-main">ResumeIntelligence</span>
+                    <span class="logo-sub">PRO SUITE</span>
+                </div>
+            </div>
+        </div>
+        <div class="nav-center">
+            <button class="nav-tab <%= tab === 'editor' ? 'active' : '' %>" data-tab="editor">
+                <span>📝</span> EDITOR
+            </button>
+            <button class="nav-tab <%= tab === 'design' ? 'active' : '' %>" data-tab="design">
+                <span>🎨</span> DESIGN
+            </button>
+            <button class="nav-tab <%= tab === 'ats' ? 'active' : '' %>" data-tab="ats">
+                <span>🎯</span> ATS
+            </button>
+            <button class="nav-tab <%= tab === 'preview' ? 'active' : '' %>" data-tab="preview">
+                <span>👁️</span> PREVIEW
+            </button>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn" title="Upload">
+                <span>⬆️</span>
+            </button>
+            <button class="icon-btn" title="Download">
+                <span>⬇️</span>
+            </button>
+            <button class="btn-print" onclick="window.print()">
+                <span>🖨️</span> Print PDF
+            </button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">📄</div>
+                    <div class="logo-text">
+                        <span class="logo-main">ResumeIntelligence</span>
+                        <span class="logo-sub">PRO SUITE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-score">
+                <div class="score-label">PROFILE SCORE</div>
+                <div class="score-value" id="profileScore">15%</div>
+                <div class="score-bar">
+                    <div class="score-fill" id="scoreFill" style="width: 15%"></div>
+                </div>
+            </div>
+
+            <div class="sections-list">
+                <div class="section-title">SECTIONS</div>
+                <a href="#" class="section-item <%= section === 'personal' ? 'active' : '' %>" data-section="personal">
+                    <span class="section-icon">👤</span>
+                    <div class="section-text">
+                        <div class="section-name">Personal</div>
+                        <div class="section-urdu">ذاتی معلومات</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'summary' ? 'active' : '' %>" data-section="summary">
+                    <span class="section-icon">📄</span>
+                    <div class="section-text">
+                        <div class="section-name">Summary</div>
+                        <div class="section-urdu">خلاصہ</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'skills' ? 'active' : '' %>" data-section="skills">
+                    <span class="section-icon">⚡</span>
+                    <div class="section-text">
+                        <div class="section-name">Skills</div>
+                        <div class="section-urdu">مہارتیں</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'experience' ? 'active' : '' %>" data-section="experience">
+                    <span class="section-icon">💼</span>
+                    <div class="section-text">
+                        <div class="section-name">Experience</div>
+                        <div class="section-urdu">تجربہ</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'projects' ? 'active' : '' %>" data-section="projects">
+                    <span class="section-icon">🖥️</span>
+                    <div class="section-text">
+                        <div class="section-name">Projects</div>
+                        <div class="section-urdu">منصوبی</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'education' ? 'active' : '' %>" data-section="education">
+                    <span class="section-icon">🎓</span>
+                    <div class="section-text">
+                        <div class="section-name">Education</div>
+                        <div class="section-urdu">تعليم</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'certifications' ? 'active' : '' %>" data-section="certifications">
+                    <span class="section-icon">🏆</span>
+                    <div class="section-text">
+                        <div class="section-name">Certifications</div>
+                        <div class="section-urdu">استاد</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'languages' ? 'active' : '' %>" data-section="languages">
+                    <span class="section-icon">🌐</span>
+                    <div class="section-text">
+                        <div class="section-name">Languages</div>
+                        <div class="section-urdu">زبانیں</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'volunteering' ? 'active' : '' %>" data-section="volunteering">
+                    <span class="section-icon">➕</span>
+                    <div class="section-text">
+                        <div class="section-name">Volunteering</div>
+                        <div class="section-urdu">اضافی حصہ</div>
+                    </div>
+                </a>
+                <a href="#" class="section-item <%= section === 'interests' ? 'active' : '' %>" data-section="interests">
+                    <span class="section-icon">⭐</span>
+                    <div class="section-text">
+                        <div class="section-name">Interests</div>
+                        <div class="section-urdu">مشاغل</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Templates Section in Sidebar -->
+            <div class="sidebar-templates">
+                <div class="section-title">TEMPLATES</div>
+                <div class="templates-list">
+                    <% templates.forEach(template => { %>
+                        <div class="template-card-sidebar <%= resumeData.selectedTemplate === template.id ? 'selected' : '' %>" 
+                             data-template="<%= template.id %>">
+                            <div class="template-icon-small"><%= template.icon %></div>
+                            <div class="template-info">
+                                <div class="template-name-small"><%= template.name %></div>
+                                <div class="template-desc-small"><%= template.desc %></div>
+                            </div>
+                            <% if (resumeData.selectedTemplate === template.id) { %>
+                                <div class="template-check-small">✓</div>
+                            <% } %>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+
+            <!-- Layout Controls in Sidebar -->
+            <div class="sidebar-layout">
+                <div class="section-title">LAYOUT & DENSITY</div>
+                <div class="layout-controls-sidebar">
+                    <div class="control-group-sidebar">
+                        <label>Page Margins</label>
+                        <div class="slider-container">
+                            <input type="range" name="layoutSettings[pageMargins]" min="5" max="30" 
+                                   value="<%= resumeData.layoutSettings?.pageMargins || 15 %>" 
+                                   class="slider-sidebar" data-setting="pageMargins">
+                            <span class="slider-value-sidebar" id="pageMarginsValue"><%= resumeData.layoutSettings?.pageMargins || 15 %>mm</span>
+                        </div>
+                    </div>
+                    <div class="control-group-sidebar">
+                        <label>Font Scale</label>
+                        <div class="slider-container">
+                            <input type="range" name="layoutSettings[fontScale]" min="0.8" max="1.2" step="0.1" 
+                                   value="<%= resumeData.layoutSettings?.fontScale || 1.0 %>" 
+                                   class="slider-sidebar" data-setting="fontScale">
+                            <span class="slider-value-sidebar" id="fontScaleValue"><%= (resumeData.layoutSettings?.fontScale || 1.0) %>x</span>
+                        </div>
+                    </div>
+                    <div class="control-group-sidebar">
+                        <label>Line Height</label>
+                        <div class="slider-container">
+                            <input type="range" name="layoutSettings[lineHeight]" min="1.0" max="2.0" step="0.1" 
+                                   value="<%= resumeData.layoutSettings?.lineHeight || 1.5 %>" 
+                                   class="slider-sidebar" data-setting="lineHeight">
+                            <span class="slider-value-sidebar" id="lineHeightValue"><%= resumeData.layoutSettings?.lineHeight || 1.5 %></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Editor Tab -->
+            <div class="tab-content <%= tab === 'editor' ? 'active' : '' %>" id="editor-tab">
+                <div class="section-header">
+                    <h1 class="section-title" id="currentSectionTitle">Personal</h1>
+                    <span class="section-title-urdu" id="currentSectionUrdu">ذاتی معلومات</span>
+                    <button class="btn-auto-fill">AUTO-FILL DEMO</button>
+                </div>
+
+                <!-- Personal Section -->
+                <div class="section-content" data-section-content="personal">
+                    <div class="photo-upload-section">
+                        <div class="photo-placeholder" id="photoPreview">
+                            <span class="photo-icon">📷</span>
+                            <span class="photo-text">Profile Photo (Optional)</span>
+                        </div>
+                        <div class="photo-upload-controls">
+                            <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*" style="display: none;">
+                            <button class="btn-upload" onclick="document.getElementById('profilePhoto').click()">Choose file</button>
+                            <span class="file-name" id="fileName">No file chosen</span>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label-urdu">پورا نام</label>
+                            <label class="form-label">FULL NAME <span class="required">*</span></label>
+                            <input type="text" name="personal[fullName]" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label-urdu">عهده</label>
+                            <label class="form-label">JOB TITLE</label>
+                            <input type="text" name="personal[jobTitle]" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label-urdu">ای میل</label>
+                            <label class="form-label">EMAIL <span class="required">*</span></label>
+                            <input type="email" name="personal[email]" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label-urdu">فون</label>
+                            <label class="form-label">PHONE</label>
+                            <input type="tel" name="personal[phone]" class="form-input">
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label-urdu">پتہ</label>
+                            <label class="form-label">ADDRESS</label>
+                            <input type="text" name="personal[address]" class="form-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="section-content hidden" data-section-content="summary">
+                    <div class="form-group">
+                        <label class="form-label">Professional Summary</label>
+                        <textarea name="summary" class="form-textarea" rows="8" placeholder="Write a compelling summary of your professional background, skills, and achievements..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="section-content hidden" data-section-content="skills">
+                    <div class="form-group">
+                        <label class="form-label">Skills</label>
+                        <input type="text" id="skill-input" class="form-input" placeholder="Enter a skill and press Enter">
+                        <div id="skills-container" class="skills-container"></div>
+                    </div>
+                </div>
+
+                <!-- Experience Section -->
+                <div class="section-content hidden" data-section-content="experience">
+                    <div id="experience-container">
+                        <div class="experience-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Job Title</label>
+                                    <input type="text" name="experiences[0][jobTitle]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Company</label>
+                                    <input type="text" name="experiences[0][company]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" name="experiences[0][location]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="text" name="experiences[0][startDate]" class="form-input" placeholder="MM/YYYY">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">End Date</label>
+                                    <input type="text" name="experiences[0][endDate]" class="form-input" placeholder="MM/YYYY or Present">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Description</label>
+                                <textarea name="experiences[0][description]" class="form-textarea" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn-remove" onclick="removeItem(this, 'experience')">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addExperience()">+ Add Experience</button>
+                </div>
+
+                <!-- Projects Section -->
+                <div class="section-content hidden" data-section-content="projects">
+                    <div id="projects-container">
+                        <div class="project-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Project Name</label>
+                                    <input type="text" name="projects[0][name]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Technologies</label>
+                                    <input type="text" name="projects[0][technologies]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">URL</label>
+                                    <input type="url" name="projects[0][url]" class="form-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Description</label>
+                                <textarea name="projects[0][description]" class="form-textarea" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn-remove" onclick="removeItem(this, 'project')">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addProject()">+ Add Project</button>
+                </div>
+
+                <!-- Education Section -->
+                <div class="section-content hidden" data-section-content="education">
+                    <div id="education-container">
+                        <div class="education-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Degree</label>
+                                    <input type="text" name="educations[0][degree]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Institution</label>
+                                    <input type="text" name="educations[0][institution]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" name="educations[0][location]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Graduation Date</label>
+                                    <input type="text" name="educations[0][graduationDate]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">GPA</label>
+                                    <input type="text" name="educations[0][gpa]" class="form-input">
+                                </div>
+                            </div>
+                            <button type="button" class="btn-remove" onclick="removeItem(this, 'education')">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addEducation()">+ Add Education</button>
+                </div>
+
+                <!-- Certifications Section -->
+                <div class="section-content hidden" data-section-content="certifications">
+                    <div id="certifications-container">
+                        <div class="certification-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Certification Name</label>
+                                    <input type="text" name="certifications[0][name]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Issuing Organization</label>
+                                    <input type="text" name="certifications[0][issuer]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Date</label>
+                                    <input type="text" name="certifications[0][date]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">URL</label>
+                                    <input type="url" name="certifications[0][url]" class="form-input">
+                                </div>
+                            </div>
+                            <button type="button" class="btn-remove" onclick="removeItem(this, 'certification')">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addCertification()">+ Add Certification</button>
+                </div>
+
+                <!-- Languages Section -->
+                <div class="section-content hidden" data-section-content="languages">
+                    <div id="languages-container">
+                        <div class="language-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Language</label>
+                                    <input type="text" name="languages[0][language]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Proficiency</label>
+                                    <select name="languages[0][proficiency]" class="form-input">
+                                        <option value="">Select proficiency</option>
+                                        <option value="Native">Native</option>
+                                        <option value="Fluent">Fluent</option>
+                                        <option value="Professional Working">Professional Working</option>
+                                        <option value="Limited Working">Limited Working</option>
+                                        <option value="Elementary">Elementary</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-remove" onclick="removeItem(this, 'language')">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addLanguage()">+ Add Language</button>
+                </div>
+
+                <!-- Volunteering Section -->
+                <div class="section-content hidden" data-section-content="volunteering">
+                    <div id="volunteering-container">
+                        <div class="volunteering-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Organization</label>
+                                    <input type="text" name="volunteering[0][organization]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Role</label>
+                                    <input type="text" name="volunteering[0][role]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="text" name="volunteering[0][startDate]" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">End Date</label>
+                                    <input type="text" name="volunteering[0][endDate]" class="form-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Description</label>
+                                <textarea name="volunteering[0][description]" class="form-textarea" rows="3"></textarea>
+                            </div>
+                            <button type="button" class="btn-remove" onclick="removeItem(this, 'volunteering')">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addVolunteering()">+ Add Volunteering</button>
+                </div>
+
+                <!-- Interests Section -->
+                <div class="section-content hidden" data-section-content="interests">
+                    <div class="form-group">
+                        <label class="form-label">Interests</label>
+                        <input type="text" id="interest-input" class="form-input" placeholder="Enter an interest and press Enter">
+                        <div id="interests-container" class="skills-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design Tab - Now shows template preview info -->
+            <div class="tab-content <%= tab === 'design' ? 'active' : '' %>" id="design-tab">
+                <div class="design-container">
+                    <h2 class="design-title">Template & Layout Settings</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">
+                        Templates and layout controls are now available in the sidebar for easy access. 
+                        Changes are reflected immediately in the preview.
+                    </p>
+                    <div class="info-box">
+                        <h3>Current Settings:</h3>
+                        <p><strong>Template:</strong> <span id="currentTemplateName">Engineering (ATS)</span></p>
+                        <p><strong>Page Margins:</strong> <span id="currentPageMargins">15mm</span></p>
+                        <p><strong>Font Scale:</strong> <span id="currentFontScale">1.0x</span></p>
+                        <p><strong>Line Height:</strong> <span id="currentLineHeight">1.5</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATS Tab -->
+            <div class="tab-content <%= tab === 'ats' ? 'active' : '' %>" id="ats-tab">
+                <div class="ats-container">
+                    <h2 class="ats-title">
+                        <span>🎯</span> Job Targeting Scanner
+                        <span class="ai-badge">AI Powered</span>
+                    </h2>
+                    <textarea class="ats-textarea" placeholder="Paste Job Description text here..."></textarea>
+                    <button class="btn-analyze">
+                        <span>⚡</span> Analyze Resume with AI
+                    </button>
+                    <div class="ats-results">
+                        <div class="ats-card">
+                            <div class="ats-score">0%</div>
+                            <div class="ats-label">AI MATCH SCORE</div>
+                            <div class="ats-status">Ready to scan...</div>
+                        </div>
+                        <div class="ats-card warning">
+                            <div class="ats-icon">⚠️</div>
+                            <div class="ats-label">AI Detected Gaps</div>
+                            <div class="ats-status">Scan JD to find missing skills.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Tab -->
+            <div class="tab-content <%= tab === 'preview' ? 'active' : '' %>" id="preview-tab">
+                <div class="preview-container">
+                    <div class="resume-preview" id="resumePreview">
+                        <!-- Preview will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button class="fab" title="More options">⋯</button>
+        <button class="fab" title="AI Assistant">✨</button>
+        <button class="fab" title="Settings">⚙️</button>
+    </div>
+
+    <script src="/js/enterprise.js"></script>
+</body>
+</html>
+

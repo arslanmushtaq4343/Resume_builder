@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Modern UI</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Resume Builder</h1>
+            <p class="subtitle">Create your professional resume</p>
+        </header>
+        
+        <main class="main-content">
+            <% if (errors && errors.length > 0) { %>
+                <div class="error-container">
+                    <% errors.forEach(error => { %>
+                        <div class="error-message"><%= error.msg %></div>
+                    <% }); %>
+                </div>
+            <% } %>
+            
+            <form action="/save" method="post" class="resume-form" id="resumeForm">
+                
+                <!-- Personal Information -->
+                <section class="form-section">
+                    <h2>Personal Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" 
+                                   class="form-input" placeholder="John Doe" 
+                                   value="<%= resumeData.fullName || '' %>" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" 
+                                   class="form-input" placeholder="john.doe@example.com" 
+                                   value="<%= resumeData.email || '' %>" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" 
+                                   class="form-input" placeholder="+1 (555) 123-4567"
+                                   value="<%= resumeData.phone || '' %>">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" name="address" 
+                                   class="form-input" placeholder="City, State, Country"
+                                   value="<%= resumeData.address || '' %>">
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Summary -->
+                <section class="form-section">
+                    <h2>Professional Summary</h2>
+                    <div class="form-group">
+                        <textarea id="summary" name="summary" 
+                                  class="form-textarea" rows="4" 
+                                  placeholder="Write a brief summary of your professional background..."><%= resumeData.summary || '' %></textarea>
+                    </div>
+                </section>
+                
+                <!-- Experience -->
+                <section class="form-section">
+                    <h2>Work Experience</h2>
+                    <div id="experience-container">
+                        <div class="experience-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Job Title <span class="required">*</span></label>
+                                    <input type="text" name="experiences[0][jobTitle]" 
+                                           class="form-input" placeholder="Software Engineer" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Company <span class="required">*</span></label>
+                                    <input type="text" name="experiences[0][company]" 
+                                           class="form-input" placeholder="Tech Company Inc." required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" name="experiences[0][location]" 
+                                           class="form-input" placeholder="New York, NY">
+                                </div>
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="text" name="experiences[0][startDate]" 
+                                           class="form-input" placeholder="Jan 2020">
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="text" name="experiences[0][endDate]" 
+                                           class="form-input" placeholder="Present">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea name="experiences[0][description]" 
+                                          class="form-textarea" rows="3" 
+                                          placeholder="Describe your responsibilities and achievements..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" onclick="addExperience()">+ Add Experience</button>
+                </section>
+                
+                <!-- Education -->
+                <section class="form-section">
+                    <h2>Education</h2>
+                    <div id="education-container">
+                        <div class="education-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Degree <span class="required">*</span></label>
+                                    <input type="text" name="educations[0][degree]" 
+                                           class="form-input" placeholder="Bachelor of Science" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Institution <span class="required">*</span></label>
+                                    <input type="text" name="educations[0][institution]" 
+                                           class="form-input" placeholder="University Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" name="educations[0][location]" 
+                                           class="form-input" placeholder="City, State">
+                                </div>
+                                <div class="form-group">
+                                    <label>Graduation Date</label>
+                                    <input type="text" name="educations[0][graduationDate]" 
+                                           class="form-input" placeholder="May 2020">
+                                </div>
+                                <div class="form-group">
+                                    <label>GPA</label>
+                                    <input type="text" name="educations[0][gpa]" 
+                                           class="form-input" placeholder="3.8">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" onclick="addEducation()">+ Add Education</button>
+                </section>
+                
+                <!-- Skills -->
+                <section class="form-section">
+                    <h2>Skills</h2>
+                    <div class="form-group">
+                        <input type="text" id="skill-input" class="form-input" 
+                               placeholder="Enter a skill and press Enter">
+                        <div id="skills-container" class="skills-container"></div>
+                        <input type="hidden" id="skills-hidden" name="skills" value="">
+                    </div>
+                </section>
+                
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Preview Resume</button>
+                    <button type="reset" class="btn-secondary">Reset Form</button>
+                </div>
+            </form>
+        </main>
+    </div>
+    
+    <script src="/js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,39 @@
+{
+  "personal": {
+    "fullName": "John Doe",
+    "jobTitle": "Senior Software Engineer",
+    "email": "john.doe@example.com",
+    "phone": "+1 (555) 123-4567",
+    "address": "San Francisco, CA, USA",
+    "profilePhoto": ""
+  },
+  "summary": "Experienced software engineer with 8+ years of expertise in full-stack development, cloud architecture, and team leadership. Proven track record of delivering scalable solutions and driving technical innovation.",
+  "skills": [
+    "JavaScript",
+    "Python",
+    "React",
+    "Node.js",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "MongoDB",
+    "PostgreSQL"
+  ],
+  "experiences": [],
+  "projects": [],
+  "educations": [],
+  "certifications": [],
+  "languages": [],
+  "volunteering": [],
+  "interests": [
+    "Open Source",
+    "Photography",
+    "Hiking"
+  ],
+  "selectedTemplate": "engineering",
+  "layoutSettings": {
+    "pageMargins": 11,
+    "fontScale": 1,
+    "lineHeight": 1.3
+  }
+}

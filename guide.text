@@ -1,0 +1,254 @@
+ResumeIntelligence Pro Suite - Comprehensive Documentation
+
+1. Executive Summary
+
+ResumeIntelligence Pro Suite is a high-end, React-based web application designed to build professional, ATS-optimized resumes. It combines a robust form editor with real-time preview, AI-powered content enhancement (powered by Google Gemini), and a dual-language interface (English & Urdu).
+
+2. Core Functionalities (Deep Dive)
+
+A. Bilingual Interface (English & Urdu)
+
+Mechanism: Every label and navigation item is rendered with dual text properties.
+
+Typography:
+
+English: Uses the system default Sans-Serif or Serif font based on user selection.
+
+Urdu: Uses the Noto Nastaliq Urdu font via Google Fonts import for authentic calligraphy-style rendering.
+
+Implementation: Input components receive an urdu prop (e.g., urdu="پورا نام") which renders alongside the English label with distinct styling (text-violet-500, opacity-80).
+
+B. AI Intelligence Layer (Google Gemini)
+
+The app integrates the Gemini API (gemini-2.5-flash-preview) to provide six distinct AI features:
+
+✨ Improve Writing: Rewrites the user's input to be more concise and impactful.
+
+Prompt Logic: "Rewrite... to be more professional, impactful, and concise."
+
+✨ Fix Grammar: Corrects spelling, punctuation, and capitalization errors.
+
+Prompt Logic: "Correct all grammar... Do not change the meaning."
+
+✨ Make Professional: Elevates the tone to executive/corporate standards.
+
+Prompt Logic: "Rewrite... to sound highly professional, executive..."
+
+✨ Action Voice: Converts passive text (e.g., "Responsible for...") into active achievements (e.g., "Spearheaded...").
+
+Prompt Logic: "Rewrite... using active voice and strong action verbs."
+
+💡 Auto Suggest: Generates industry-specific bullet points based on the user's Job Title.
+
+Prompt Logic: "Generate 3 high-impact... bullet points for a [Role]..."
+
+🎯 AI ATS Scanner: Analyzes the full resume against a pasted Job Description.
+
+Prompt Logic: Returns a JSON object with a Match Score (0-100), Missing Keywords list, and a textual Analysis.
+
+C. The Layout Engine
+
+A dedicated settings panel allows pixel-perfect control over the document structure:
+
+Page Margins: Slider control from 5mm to 30mm. Adjusts the padding of the resume container.
+
+Font Scale: Slider control from 0.8x to 1.2x. Scales the base font size (default 14px) for density control.
+
+Line Height: Slider control from 1.0 to 2.0. Adjusts vertical spacing between lines for readability.
+
+D. Resume Templates
+
+The app features 5 distinct architectural layouts, each with specific CSS Grid/Flexbox structures:
+
+Engineering (ATS Standard):
+
+Philosophy: Dense, no-nonsense, high information density.
+
+Structure: Centered header, horizontal lines separating sections, "Company | Location" split rows.
+
+Font: Strictly Sans-Serif.
+
+Classic:
+
+Philosophy: Timeless, suitable for traditional industries.
+
+Structure: Left-aligned header, serif fonts preferred, standard vertical flow.
+
+Modern:
+
+Philosophy: Visual impact for creative roles.
+
+Structure: Two-column layout. Left sidebar (colored background) holds contact/skills; Right main column holds experience.
+
+Minimal:
+
+Philosophy: Cleanliness and white space.
+
+Structure: Centered, widely spaced header. Content is centered with max-width constraints.
+
+Executive:
+
+Philosophy: Authority and seniority.
+
+Structure: Bold colored header block spanning full width. Contact info is split into a grid.
+
+E. Data Management
+
+JSON Export: Serializes the entire state (resumeData, sectionOrder, layoutSettings, selectedTemplate) into a .json file.
+
+JSON Import: Parses a user-uploaded JSON file to restore the exact state of the application.
+
+LaTeX Export: Generates raw .tex code corresponding to the selected template (e.g., using moderncv or custom article classes) for users who prefer Overleaf.
+
+3. User Interface (UI) & Design System
+
+A. Color Palette
+
+The app uses a modern "SaaS" aesthetic utilizing the Tailwind Slate and Violet scales.
+
+Component
+
+Color Name
+
+Hex Code
+
+Usage
+
+Primary Brand
+
+Violet-600
+
+#7c3aed
+
+Buttons, Active States, Icons, Accents
+
+Secondary Brand
+
+Indigo-600
+
+#4f46e5
+
+Header Gradients, Hover States
+
+Background
+
+Slate-50
+
+#f8fafc
+
+Main App Background
+
+Surface
+
+White
+
+#ffffff
+
+Cards, Sidebar, Modals
+
+Text (Primary)
+
+Slate-900
+
+#0f172a
+
+Headings, Main Text
+
+Text (Muted)
+
+Slate-500
+
+#64748b
+
+Labels, Helper Text
+
+Success
+
+Green-500
+
+#22c55e
+
+High Match Scores, Success states
+
+Error/Alert
+
+Red-500
+
+#ef4444
+
+Low Scores, Missing Keywords, Delete Actions
+
+B. Visual Elements
+
+Glass-morphism Header: Uses a slight transparency and backdrop blur (in compatible browsers) with a clean bottom border.
+
+Card-Based Editor: Every form section is encapsulated in a rounded container (rounded-3xl) with a soft shadow (shadow-xl) that lifts on hover.
+
+Interactive Sidebar:
+
+Active State: Highlighted with bg-violet-50 and text-violet-700.
+
+Drag & Drop Feel: "Move Up" / "Move Down" arrows appear on hover for section reordering.
+
+Document Preview: The A4 preview sits on a contrasting bg-slate-100 background with a heavy shadow (shadow-2xl) to mimic a physical paper sheet floating on a desk.
+
+4. Technical Architecture
+
+A. State Management
+
+resumeData (Object): Stores all user content (Personal, Experience array, Education array, etc.).
+
+sectionOrder (Array): Stores an array of strings (e.g., ['summary', 'experience', 'education']). The rendering loop iterates over this array, allowing for dynamic reordering of sections.
+
+layoutSettings (Object): Stores numerical values for margins and scaling.
+
+B. Rendering Logic
+
+Dynamic Lists: The DynamicList component is a higher-order rendering function. It takes an array from state (e.g., experience), maps over it, and renders a "Card" for each item with a Delete button.
+
+PDF Generation: Instead of a server-side generator, the app uses CSS Print Media Queries (@media print).
+
+When the user clicks "Print":
+
+The Sidebar and Editor are hidden (display: none).
+
+The Preview component is scaled to 100% width and positioned absolutely at top: 0, left: 0.
+
+The browser's native print dialog captures this view as a PDF.
+
+C. ATS Logic (Client-Side)
+
+Tokenization: The job description is split into words (tokens).
+
+Stop Word Removal: Common words ("and", "the", "with") are filtered out.
+
+Matching: The app checks if the remaining unique keywords exist within the JSON.stringify(resumeData) string.
+
+Scoring: (Matched Keywords / Total Unique Keywords) * 100.
+
+5. File Structure Reference
+
+src/
+├── App.jsx               # Main application controller (State, Routing, Logic)
+├── ProResumeBuilder.jsx  # (Integrated into App.jsx in current build)
+├── index.css             # Tailwind imports & Font definitions
+└── main.jsx              # React Entry point
+
+
+6. How to Extend
+
+Adding a New Section:
+
+Add a new key to resumeData state.
+
+Add the key string to sectionOrder state.
+
+Create a new input block in the Editor tab.
+
+Add a case in the renderTemplate switch statement to define how it looks on the resume.
+
+Adding a New Template:
+
+Add an object to the templates array (id, name, desc).
+
+Add an if (selectedTemplate === 'new_template_id') block in the renderTemplate function to define the unique JSX structure.

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Preview</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .preview-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .resume-preview {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .resume-header {
+            border-bottom: 3px solid #7c3aed;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .resume-header h1 {
+            color: #7c3aed;
+            margin: 0 0 10px 0;
+        }
+        .resume-section {
+            margin-bottom: 25px;
+        }
+        .resume-section h2 {
+            color: #4f46e5;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        .action-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .contact-info {
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="preview-container">
+            <% if (success) { %>
+                <div class="success-message"><%= success %></div>
+            <% } %>
+            
+            <div class="resume-preview">
+                <div class="resume-header">
+                    <h1><%= resumeData.fullName || 'Name' %></h1>
+                    <div class="contact-info">
+                        <% if (resumeData.email) { %>
+                            <span><%= resumeData.email %></span>
+                        <% } %>
+                        <% if (resumeData.phone) { %>
+                            <span> | <%= resumeData.phone %></span>
+                        <% } %>
+                        <% if (resumeData.address) { %>
+                            <span> | <%= resumeData.address %></span>
+                        <% } %>
+                    </div>
+                </div>
+                
+                <% if (resumeData.summary) { %>
+                    <div class="resume-section">
+                        <h2>Summary</h2>
+                        <p><%= resumeData.summary %></p>
+                    </div>
+                <% } %>
+                
+                <% if (resumeData.experiences && resumeData.experiences.length > 0) { %>
+                    <div class="resume-section">
+                        <h2>Experience</h2>
+                        <% resumeData.experiences.forEach((exp, index) => { %>
+                            <% if (exp.jobTitle || exp.company) { %>
+                                <h3><%= exp.jobTitle || '' %> <% if (exp.jobTitle && exp.company) { %>at<% } %> <%= exp.company || '' %></h3>
+                                <p>
+                                    <% if (exp.location) { %>
+                                        <span><%= exp.location %></span>
+                                    <% } %>
+                                    <% if (exp.startDate) { %>
+                                        <span> | <%= exp.startDate %> - <%= exp.endDate || 'Present' %></span>
+                                    <% } %>
+                                </p>
+                                <% if (exp.description) { %>
+                                    <p><%= exp.description %></p>
+                                <% } %>
+                                <% if (index < resumeData.experiences.length - 1) { %>
+                                    <hr>
+                                <% } %>
+                            <% } %>
+                        <% }); %>
+                    </div>
+                <% } %>
+                
+                <% if (resumeData.educations && resumeData.educations.length > 0) { %>
+                    <div class="resume-section">
+                        <h2>Education</h2>
+                        <% resumeData.educations.forEach((edu, index) => { %>
+                            <% if (edu.degree || edu.institution) { %>
+                                <h3><%= edu.degree || '' %>, <%= edu.institution || '' %></h3>
+                                <p>
+                                    <% if (edu.location) { %>
+                                        <span><%= edu.location %></span>
+                                    <% } %>
+                                    <% if (edu.graduationDate) { %>
+                                        <span> | <%= edu.graduationDate %></span>
+                                    <% } %>
+                                    <% if (edu.gpa) { %>
+                                        <span> | GPA: <%= edu.gpa %></span>
+                                    <% } %>
+                                </p>
+                                <% if (index < resumeData.educations.length - 1) { %>
+                                    <hr>
+                                <% } %>
+                            <% } %>
+                        <% }); %>
+                    </div>
+                <% } %>
+                
+                <% if (resumeData.skills && resumeData.skills.length > 0) { %>
+                    <div class="resume-section">
+                        <h2>Skills</h2>
+                        <div class="skills-list">
+                            <% resumeData.skills.forEach(skill => { %>
+                                <span class="skill-tag"><%= skill %></span>
+                            <% }); %>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+            
+            <div class="action-buttons">
+                <button onclick="window.print()" class="btn-primary">Print / Save as PDF</button>
+                <a href="/" class="btn-secondary">Edit Resume</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
